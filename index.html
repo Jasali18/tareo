@@ -4,54 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f4e78">
-<title>Tareo - Marcación</title>
+<title>Tareo</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="config.js"></script>
 <style>
-  :root { --azul:#1f4e78; --verde:#1e8e3e; --rojo:#c5221f; --gris:#5f6368; --fondo:#f1f3f4; }
+  :root { --azul:#1f4e78; --verde:#1e8e3e; --rojo:#c5221f; --gris:#5f6368; --fondo:#f1f3f4; --ambar:#8a5a00; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--fondo); color:#202124; }
   header { background:var(--azul); color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; }
   header h1 { font-size:17px; margin:0; font-weight:600; }
   header small { opacity:.85; font-size:12px; }
-  main { max-width:480px; margin:0 auto; padding:16px; }
-  .card { background:#fff; border-radius:14px; padding:18px; box-shadow:0 1px 3px rgba(0,0,0,.12); margin-bottom:14px; }
+  main { max-width:480px; margin:0 auto; padding:14px 14px 90px; }
+  .card { background:#fff; border-radius:14px; padding:16px; box-shadow:0 1px 3px rgba(0,0,0,.12); margin-bottom:12px; }
   label { display:block; font-size:14px; color:var(--gris); margin:12px 0 6px; }
-  input { width:100%; font-size:20px; padding:12px; border:1px solid #dadce0; border-radius:10px; }
+  input, select { width:100%; font-size:19px; padding:11px; border:1px solid #dadce0; border-radius:10px; background:#fff; color:#202124; }
+  input[type=time] { font-size:26px; text-align:center; }
   button { font:inherit; cursor:pointer; border:0; border-radius:12px; }
-  .btn { width:100%; padding:14px; font-size:17px; background:var(--azul); color:#fff; margin-top:16px; }
-  .reloj { text-align:center; }
-  .reloj .hora { font-size:46px; font-weight:700; letter-spacing:1px; font-variant-numeric:tabular-nums; }
-  .reloj .fecha { color:var(--gris); text-transform:capitalize; }
-  .marcar { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .marcar button { padding:28px 8px; font-size:20px; font-weight:700; color:#fff; box-shadow:0 2px 6px rgba(0,0,0,.2); }
-  .marcar .ing { background:var(--verde); }
-  .marcar .sal { background:var(--rojo); }
-  .marcar button.sugerido { outline:4px solid #fbbc04; outline-offset:2px; }
-  .marcar button:disabled { opacity:.5; }
-  .marcar span { display:block; font-size:13px; font-weight:400; opacity:.9; margin-top:4px; }
+  .btn { width:100%; padding:15px; font-size:18px; font-weight:600; color:#fff; background:var(--azul); margin-top:14px; }
+  .btn.ing { background:var(--verde); }
+  .btn.sal { background:var(--rojo); }
+  .btn:disabled { opacity:.45; }
+  .fecha { text-align:center; }
+  .fecha b { display:block; font-size:21px; text-transform:capitalize; }
+  .fecha span { color:var(--gris); font-size:14px; font-variant-numeric:tabular-nums; }
+  .paso { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #eee; }
+  .paso:last-child { border:0; }
+  .paso .t { font-size:15px; color:var(--gris); }
+  .paso .v { font-size:22px; font-weight:700; }
+  .paso small { display:block; font-size:13px; color:var(--gris); font-weight:400; }
+  .ok { color:var(--verde); }
+  .pend { color:var(--ambar); font-size:14px; font-weight:600; }
+  .bloq { background:#fef7e0; color:var(--ambar); padding:12px; border-radius:10px; font-size:15px; margin-top:12px; }
+  .nota { font-size:13px; color:var(--gris); margin-top:8px; }
   #msg { margin-top:12px; padding:12px; border-radius:10px; display:none; font-size:15px; }
   #msg.ok { display:block; background:#e6f4ea; color:#0d652d; }
   #msg.err { display:block; background:#fce8e6; color:#a50e0e; }
   #msg.info { display:block; background:#e8f0fe; color:#174ea6; }
-  .estado { display:flex; gap:8px; flex-wrap:wrap; font-size:13px; }
-  .chip { padding:4px 10px; border-radius:20px; background:#e8eaed; }
+  .chip { display:inline-block; padding:4px 10px; border-radius:20px; font-size:13px; background:#e8eaed; }
   .chip.on { background:#e6f4ea; color:#0d652d; }
-  .chip.off { background:#fef7e0; color:#8a5a00; }
-  ul { list-style:none; padding:0; margin:0; }
-  li { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #eee; font-size:15px; }
-  li:last-child { border:0; }
-  .tag { font-size:12px; padding:2px 8px; border-radius:10px; }
-  .tag.p { background:#fef7e0; color:#8a5a00; }
-  .tag.e { background:#e6f4ea; color:#0d652d; }
-  h2 { font-size:15px; margin:0 0 8px; color:var(--gris); font-weight:600; }
-  .link { background:none; color:#fff; text-decoration:underline; font-size:13px; padding:0; }
-  .ventana { margin-top:10px; padding:8px 12px; border-radius:10px; font-size:14px; background:#e8eaed; }
-  .ventana.abierta { background:#e6f4ea; color:#0d652d; }
-  .ventana.cerrada { background:#fef7e0; color:#8a5a00; }
+  .chip.off { background:#fef7e0; color:var(--ambar); }
+  nav.tabs { position:fixed; bottom:0; left:0; right:0; display:flex; background:#fff; box-shadow:0 -1px 4px rgba(0,0,0,.12); padding-bottom:env(safe-area-inset-bottom); }
+  nav.tabs button { flex:1; background:none; padding:12px 4px; font-size:15px; color:var(--gris); border-radius:0; }
+  nav.tabs button.act { color:var(--azul); font-weight:700; border-top:3px solid var(--azul); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; color:var(--gris); font-weight:600; font-size:12px; padding:6px 4px; border-bottom:2px solid #eee; }
+  td { padding:8px 4px; border-bottom:1px solid #f1f1f1; vertical-align:top; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .est { font-size:12px; padding:2px 7px; border-radius:10px; white-space:nowrap; background:#e8eaed; }
+  .est.Completo { background:#e6f4ea; color:#0d652d; }
+  .est.Falta { background:#fce8e6; color:#a50e0e; }
+  .tot { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; text-align:center; }
+  .tot div { background:#f8f9fa; border-radius:10px; padding:8px 4px; }
+  .tot b { display:block; font-size:20px; }
+  .tot span { font-size:12px; color:var(--gris); }
   .oculto { display:none !important; }
+  .link { background:none; color:#fff; text-decoration:underline; font-size:13px; padding:0; }
 </style>
 </head>
 <body>
@@ -63,45 +72,73 @@
 <main>
   <!-- LOGIN -->
   <section id="vLogin" class="card oculto">
-    <h2>Ingresa con tus datos</h2>
+    <h2 style="font-size:16px;margin:0 0 4px">Ingresa con tus datos</h2>
     <label for="dni">DNI</label>
     <input id="dni" inputmode="numeric" autocomplete="username" maxlength="12">
     <label for="pin">PIN</label>
     <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6">
     <button class="btn" onclick="login()">Entrar</button>
     <div id="msgLogin" style="margin-top:12px;color:var(--rojo)"></div>
-    <p style="font-size:13px;color:var(--gris)">La primera vez necesitas internet. Después puedes marcar aunque no tengas señal: se envía sola cuando vuelva.</p>
+    <p class="nota">La primera vez necesitas internet. Después puedes registrar aunque no tengas señal: se envía sola cuando vuelva.</p>
   </section>
 
-  <!-- PRINCIPAL -->
-  <section id="vMain" class="oculto">
-    <div class="card reloj">
-      <div class="hora" id="hora">--:--:--</div>
-      <div class="fecha" id="fecha"></div>
-      <div id="ventana" class="ventana oculto"></div>
-    </div>
+  <!-- REGISTRO DEL DÍA -->
+  <section id="vHoy" class="oculto">
+    <div class="card fecha"><b id="fechaTxt"></b><span id="reloj"></span></div>
 
     <div class="card">
-      <div class="marcar">
-        <button class="ing" id="bIng" onclick="marcar('ingreso')">INGRESO<span>Marcar entrada</span></button>
-        <button class="sal" id="bSal" onclick="marcar('salida')">SALIDA<span>Marcar salida</span></button>
+      <div class="paso"><div class="t">Ingreso</div><div class="v" id="vIng"></div></div>
+      <div class="paso"><div class="t">Salida</div><div class="v" id="vSal"></div></div>
+    </div>
+
+    <!-- Formulario de ingreso -->
+    <div class="card oculto" id="fIng">
+      <h2 style="font-size:16px;margin:0">Registrar ingreso</h2>
+      <label for="serv">¿Dónde trabajas hoy?</label>
+      <select id="serv"></select>
+      <label for="hIng">Hora de ingreso</label>
+      <input id="hIng" type="time">
+      <div class="nota" id="notaIng"></div>
+      <button class="btn ing" id="bIng" onclick="registrar('ingreso')">Registrar ingreso</button>
+    </div>
+
+    <!-- Formulario de salida -->
+    <div class="card oculto" id="fSal">
+      <h2 style="font-size:16px;margin:0">Registrar salida</h2>
+      <div id="salBloq" class="bloq oculto"></div>
+      <div id="salForm">
+        <label for="hSal">Hora de salida</label>
+        <input id="hSal" type="time">
+        <div class="nota" id="notaSal"></div>
+        <button class="btn sal" id="bSal" onclick="registrar('salida')">Registrar salida</button>
       </div>
-      <div id="msg"></div>
     </div>
 
-    <div class="card">
-      <div class="estado">
-        <span class="chip" id="chipSrv">Servidor: comprobando…</span>
-        <span class="chip" id="chipCola">Sin pendientes</span>
-      </div>
+    <div class="card oculto" id="fListo" style="text-align:center">
+      <div style="font-size:40px">✅</div><b>Tu registro de hoy está completo</b>
+      <div class="nota">Si hay un error, solo tu supervisor puede corregirlo.</div>
     </div>
 
+    <div id="msg"></div>
+    <div style="margin-top:12px"><span class="chip" id="chipCon">Comprobando conexión…</span></div>
+  </section>
+
+  <!-- MI TAREO -->
+  <section id="vTareo" class="oculto">
     <div class="card">
-      <h2>Mis últimas marcaciones</h2>
-      <ul id="hist"><li style="color:var(--gris)">Aún no hay marcaciones</li></ul>
+      <h2 style="font-size:16px;margin:0 0 4px">Mi tareo · <span id="quincena"></span></h2>
+      <div class="nota" id="tActualizado"></div>
+      <div class="tot" id="totales" style="margin-top:10px"></div>
+      <div style="overflow-x:auto"><table id="tabla"></table></div>
+      <div class="nota">Solo lectura. Si encuentras un error, comunícate con tu supervisor.</div>
     </div>
   </section>
 </main>
+
+<nav class="tabs oculto" id="tabs">
+  <button class="act" data-v="hoy" onclick="ir('hoy')">📝 Registro de hoy</button>
+  <button data-v="tareo" onclick="ir('tareo')">📋 Mi tareo</button>
+</nav>
 
 <script>
 const LS = {
@@ -112,16 +149,18 @@ const LS = {
 const $ = id => document.getElementById(id);
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID()
   : 'id' + Date.now().toString(16) + Math.random().toString(16).slice(2));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 let deviceId = LS.get('device', null);
 if (!deviceId) { deviceId = uuid(); LS.set('device', deviceId); }
-let sesion = LS.get('sesion', null);      // {token, dni, nombre, config}
-let cola = LS.get('cola', []);            // marcaciones pendientes de enviar
-let historial = LS.get('historial', []);  // últimas marcaciones de este celular
-let ocupado = false, enviando = false;
+let sesion = LS.get('sesion', null);   // {token, dni, nombre}
+let estado = LS.get('estado', null);   // última respuesta del puente: config, servicios, hoy, fecha_hoy...
+let cola = LS.get('cola', []);         // registros pendientes de enviar
+let tareo = LS.get('tareo', null);
+let enviando = false, vista = 'hoy';
 
+// ---------------------------------------------------------------- puente
 const PUENTE = (window.TAREO_PUENTE || '').trim();
-// Llama al puente Google. Se envía como texto plano para que Google lo acepte sin bloqueos (CORS).
 async function puente(datos) {
   if (!PUENTE.startsWith('https://')) throw new Error('config');
   const ctrl = new AbortController();
@@ -132,92 +171,112 @@ async function puente(datos) {
     return await r.json();
   } finally { clearTimeout(t); }
 }
-function sesionDatos(extra = {}) { return { dni: sesion.dni, device_id: deviceId, token: sesion.token, ...extra }; }
+const conSesion = extra => ({ dni: sesion.dni, device_id: deviceId, token: sesion.token, ...extra });
+function guardarEstado(j) {
+  estado = { config: j.config, servicios: j.servicios, gps_obligatorio: j.gps_obligatorio,
+             fecha_hoy: j.fecha_hoy, hoy: j.hoy || {}, desfase: j.hora_servidor ? j.hora_servidor - Date.now() : 0 };
+  LS.set('estado', estado);
+}
 
-// ---------- pantalla
+// ---------------------------------------------------------------- fecha y hora
+// Se usa la hora de Google (corregida) para que cambiar la hora del celular no sirva.
+const ahora = () => new Date(Date.now() + (estado?.desfase || 0));
+const fechaISO = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+const horaHM = d => new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+const aMin = hhmm => { const m = /^(\d{1,2}):(\d{2})/.exec(hhmm || ''); return m ? +m[1] * 60 + +m[2] : null; };
+const hoyISO = () => fechaISO(ahora());
+/** Cómo quedará la hora en el tareo (mismas reglas que calcula el supervisor). */
+function oficial(tipo, hhmm) {
+  const c = estado?.config || {}, on = v => v === true || v === '1';
+  let t = aMin(hhmm);
+  if (t === null) return hhmm;
+  if (on(c.usar_ventanas)) {
+    const [d, h, base] = tipo === 'ingreso' ? [c.ventana_desde, c.ventana_hasta, c.hora_entrada] : [c.salida_desde, c.salida_hasta, c.hora_salida];
+    if (aMin(d) !== null && aMin(h) !== null && aMin(d) <= t && t <= aMin(h)) t = aMin(base);
+  }
+  if (on(c.horas_enteras)) t = Math.floor(t / 60) * 60;
+  return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+}
+
+/** Registros de hoy: lo confirmado por el puente + lo que está en cola en este celular. */
+function registrosHoy() {
+  const hoy = hoyISO();
+  const r = {};
+  if (estado && estado.fecha_hoy === hoy) Object.assign(r, estado.hoy);
+  cola.filter(m => m.dni === sesion.dni && m.fecha === hoy).forEach(m => {
+    if (!r[m.tipo]) r[m.tipo] = { hora: m.hora_escrita, servicio_id: m.servicio_id, servicio: m.servicio, pendiente: true };
+  });
+  return r;
+}
+
+// ---------------------------------------------------------------- pantalla
 function mostrar() {
-  const logueado = !!sesion;
-  $('vLogin').classList.toggle('oculto', logueado);
-  $('vMain').classList.toggle('oculto', !logueado);
-  $('salirBtn').classList.toggle('oculto', !logueado);
-  $('empresa').textContent = sesion?.config?.empresa || 'Tareo';
+  const log = !!sesion;
+  $('vLogin').classList.toggle('oculto', log);
+  $('tabs').classList.toggle('oculto', !log);
+  $('salirBtn').classList.toggle('oculto', !log);
+  $('empresa').textContent = estado?.config?.empresa || 'Tareo';
   $('quien').textContent = sesion ? sesion.nombre : '';
-  if (logueado) { pintar(); pintarVentana(); }
+  $('vHoy').classList.toggle('oculto', !log || vista !== 'hoy');
+  $('vTareo').classList.toggle('oculto', !log || vista !== 'tareo');
+  if (log) { pintarHoy(); pintarTareo(); }
+}
+function ir(v) {
+  vista = v;
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('act', b.dataset.v === v));
+  mostrar();
+  if (v === 'tareo') cargarTareo();
 }
 function msg(texto, tipo) { const m = $('msg'); m.className = tipo; m.textContent = texto; }
-function horaTxt(ms) { return new Date(ms).toLocaleString('es-PE', { weekday:'short', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }); }
 
-function pintar() {
-  const mias = historial.filter(h => h.dni === sesion.dni);
-  $('hist').innerHTML = mias.length ? mias.slice(0, 15).map(h => `
-    <li><span><b>${h.tipo === 'ingreso' ? 'Ingreso' : 'Salida'}</b> · ${horaTxt(h.hora_dispositivo)}</span>
-    <span class="tag ${h.estado === 'enviada' ? 'e' : 'p'}">${h.estado === 'enviada' ? '✓ Registrada' : '📱 Guardada, se enviará'}</span></li>`).join('')
-    : '<li style="color:var(--gris)">Aún no hay marcaciones</li>';
-  const pend = cola.filter(m => m.dni === sesion.dni).length;
-  const c = $('chipCola');
-  c.textContent = pend ? `${pend} guardada(s) en el celular, se enviarán con señal` : 'Todo registrado';
-  c.className = 'chip ' + (pend ? 'off' : 'on');
-  // Sugerir el siguiente tipo de marcación
-  const ult = mias[0];
-  const hoy = new Date().toDateString();
-  const sig = ult && ult.tipo === 'ingreso' && new Date(ult.hora_dispositivo).toDateString() === hoy ? 'salida' : 'ingreso';
-  $('bIng').classList.toggle('sugerido', sig === 'ingreso');
-  $('bSal').classList.toggle('sugerido', sig === 'salida');
-}
-function servidor(ok) {
-  const c = $('chipSrv');
-  c.textContent = ok ? 'Conexión: en línea' : 'Sin señal: tus marcaciones quedan guardadas y se envían solas';
-  c.className = 'chip ' + (ok ? 'on' : 'off');
-}
-// Ventana de ingreso (ej. 07:50 a 08:30 cuenta como 08:00)
-const aMin = hhmm => { if (!hhmm) return null; const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
-const minAhora = (d = new Date()) => d.getHours() * 60 + d.getMinutes();
-function siguienteTipo() {
-  if (!sesion) return 'ingreso';
-  const ult = historial.find(h => h.dni === sesion.dni);
-  return ult && ult.tipo === 'ingreso' && new Date(ult.hora_dispositivo).toDateString() === new Date().toDateString() ? 'salida' : 'ingreso';
-}
-function estadoVentana(d = new Date(), tipo = siguienteTipo()) {
-  const z = sesion?.config || {};
-  const n = minAhora(d);
-  if (tipo === 'salida') {
-    const desde = aMin(z.salida_desde), hasta = aMin(z.salida_hasta), hs = z.hora_salida;
-    if (!hs || desde == null || hasta == null) return null;
-    if (n < desde) return { e: 'antes', tipo, ent: hs, txt: `Salida ${hs} · si marcas antes de las ${z.salida_desde} queda como salida anticipada` };
-    if (n <= hasta) return { e: 'abierta', tipo, ent: hs, txt: `✓ Marca tu salida ahora: cuenta como ${hs} (hasta las ${z.salida_hasta})` };
-    return { e: 'cerrada', tipo, ent: hs, txt: `Pasó la ventana de salida (${z.salida_desde}–${z.salida_hasta}): se registrará tu hora real.` };
+let ultimoPintado = '';
+function pintarHoy() {
+  const d = ahora(), hoy = hoyISO(), hm = horaHM(d);
+  $('fechaTxt').textContent = d.toLocaleDateString('es-PE', { timeZone: 'America/Lima', weekday: 'long', day: 'numeric', month: 'long' });
+  $('reloj').textContent = 'Hora actual ' + hm + ' · Puedes registrar el día de hoy hasta las 11:59 p. m.';
+  const r = registrosHoy(), cfg = estado?.config || {};
+  const val = (x, extra) => x ? `<span class="${x.pendiente ? 'pend' : 'ok'}">${x.hora}</span>${extra}<small>${x.pendiente ? '📱 guardado, se enviará' : '✓ registrado'}</small>` : '<small>pendiente</small>';
+  $('vIng').innerHTML = val(r.ingreso, r.ingreso?.servicio ? `<small>${esc(r.ingreso.servicio)}</small>` : '');
+  $('vSal').innerHTML = val(r.salida, '');
+
+  const firma = [hoy, !!r.ingreso, !!r.salida, hm >= (cfg.hora_salida || '17:00'), JSON.stringify(estado?.servicios || [])].join('|');
+  const cambio = firma !== ultimoPintado; ultimoPintado = firma;
+
+  $('fIng').classList.toggle('oculto', !!r.ingreso);
+  $('fSal').classList.toggle('oculto', !r.ingreso || !!r.salida);
+  $('fListo').classList.toggle('oculto', !(r.ingreso && r.salida));
+
+  const enteras = (cfg.horas_enteras === true || cfg.horas_enteras === '1') ? ' En el tareo cuenta solo la hora (ej. 9:40 queda como 9:00).' : '';
+  if (!r.ingreso && cambio) {
+    const ss = estado?.servicios || [];
+    $('serv').innerHTML = ss.length ? (ss.length > 1 ? '<option value="">— Elige el servicio —</option>' : '') +
+      ss.map(s => `<option value="${esc(s.id)}">${esc(s.nombre)}</option>`).join('') : '<option value="">No tienes servicios asignados</option>';
+    $('bIng').disabled = !ss.length;
+    $('notaIng').textContent = 'No puede ser una hora que aún no llega.' + enteras +
+      (estado?.gps_obligatorio ? ' Debes estar en el lugar con el GPS activado.' : '');
   }
-  const desde = aMin(z.ventana_desde), hasta = aMin(z.ventana_hasta), ent = z.hora_entrada;
-  if (hasta == null || !ent) return null;
-  if (desde != null && n < desde) return { e: 'antes', tipo, ent, txt: `Ingreso ${ent} · podrás marcar desde las ${z.ventana_desde}` };
-  if (n <= hasta) return { e: 'abierta', tipo, ent, txt: `✓ Marca tu ingreso ahora: cuenta como ${ent} (hasta las ${z.ventana_hasta})` };
-  return { e: 'cerrada', tipo, ent, txt: `Ventana de ingreso cerrada (${z.ventana_desde || ''}–${z.ventana_hasta}). Si marcas ingreso ahora, cuenta como tardanza.` };
-}
-function pintarVentana() {
-  const v = $('ventana'), st = sesion ? estadoVentana() : null;
-  v.classList.toggle('oculto', !st);
-  if (st) { v.textContent = st.txt; v.className = 'ventana ' + (st.e === 'abierta' ? 'abierta' : st.e === 'cerrada' ? 'cerrada' : ''); }
+  if (r.ingreso && !r.salida) {
+    const hs = cfg.hora_salida || '17:00';
+    const bloqueada = hm < hs;
+    $('salBloq').classList.toggle('oculto', !bloqueada);
+    $('salForm').classList.toggle('oculto', bloqueada);
+    $('salBloq').textContent = `🔒 Podrás registrar tu salida desde las ${hs}. Aunque te vayas antes, el registro se habilita a esa hora.`;
+    if (cambio) $('notaSal').textContent = 'No puede ser una hora que aún no llega: para poner 18:00 deben ser las 18:00.' + enteras;
+  }
 }
 
-setInterval(() => {
-  const d = new Date();
-  if (d.getSeconds() === 0 || $('ventana').classList.contains('oculto')) pintarVentana();
-  $('hora').textContent = d.toLocaleTimeString('es-PE', { hour12: false });
-  $('fecha').textContent = d.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
-}, 1000);
-
-// ---------- login
+// ---------------------------------------------------------------- login
 async function login() {
   const dni = $('dni').value.trim(), pin = $('pin').value.trim();
-  $('msgLogin').textContent = '';
   if (!dni || !pin) { $('msgLogin').textContent = 'Completa DNI y PIN'; return; }
   $('msgLogin').textContent = 'Ingresando…';
   try {
     const j = await puente({ accion: 'login', dni, pin, device_id: deviceId });
     if (!j.ok) { $('msgLogin').textContent = j.mensaje || 'No se pudo ingresar'; return; }
     $('msgLogin').textContent = '';
-    sesion = { token: j.token, dni: j.dni, nombre: j.nombre, config: j.config }; LS.set('sesion', sesion); $('pin').value = '';
-    mostrar(); enviar();
+    sesion = { token: j.token, dni: j.dni, nombre: j.nombre }; LS.set('sesion', sesion);
+    guardarEstado(j); $('pin').value = ''; ultimoPintado = '';
+    conexion(true); mostrar(); enviar();
   } catch (e) {
     $('msgLogin').textContent = e.message === 'config'
       ? 'La app no está configurada (falta la dirección del puente en config.js). Avisa a tu supervisor.'
@@ -226,107 +285,156 @@ async function login() {
 }
 function cerrarSesion() {
   const pend = cola.filter(m => m.dni === sesion?.dni).length;
-  if (pend && !confirm(`Tienes ${pend} marcación(es) sin enviar. Se enviarán cuando vuelvas a entrar. ¿Salir igual?`)) return;
+  if (pend && !confirm(`Tienes ${pend} registro(s) sin enviar. Se enviarán cuando vuelvas a entrar. ¿Salir igual?`)) return;
   sesion = null; LS.del('sesion'); mostrar();
-}
-
-// ---------- GPS
-function distancia(lat1, lon1, lat2, lon2) {
-  const R = 6371000, r = x => x * Math.PI / 180;
-  const a = Math.sin(r(lat2 - lat1) / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(r(lon2 - lon1) / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(a));
-}
-function ubicacion() {
-  return new Promise((ok, err) => {
-    if (!navigator.geolocation) return err({ code: 99 });
-    navigator.geolocation.getCurrentPosition(ok, err, { enableHighAccuracy: true, timeout: 25000, maximumAge: 0 });
-  });
-}
-
-// ---------- marcar
-async function marcar(tipo) {
-  if (ocupado) return;
-  ocupado = true; $('bIng').disabled = $('bSal').disabled = true;
-  const vent = estadoVentana(new Date(), tipo);
-  if (vent && vent.tipo === 'ingreso' && vent.e === 'antes') { msg(vent.txt + '.', 'err'); setTimeout(() => { ocupado = false; $('bIng').disabled = $('bSal').disabled = false; }, 500); return; }
-  msg('Obteniendo tu ubicación GPS…', 'info');
-  try {
-    let pos;
-    try { pos = await ubicacion(); }
-    catch (e) {
-      const t = { 1: 'Debes permitir el acceso a la ubicación para marcar. Actívalo en los permisos del navegador.',
-                  2: 'No se pudo obtener la ubicación. Activa el GPS del celular.',
-                  3: 'El GPS tardó demasiado. Sal a un lugar despejado e intenta otra vez.' };
-      msg(t[e.code] || 'Este celular no permite usar GPS aquí.', 'err'); return;
-    }
-    const { latitude: lat, longitude: lon, accuracy } = pos.coords;
-    if (accuracy > 200) { msg(`Señal GPS débil (±${Math.round(accuracy)} m). Espera unos segundos e intenta otra vez.`, 'err'); return; }
-    const z = sesion.config || {};
-    if (z.lat != null) {
-      const d = distancia(lat, lon, z.lat, z.lon);
-      if (d > z.radio_m + Math.min(accuracy, 50)) {
-        msg(`Estás a ${Math.round(d)} m de la zona de trabajo. Debes estar dentro de ${Math.round(z.radio_m)} m para marcar.`, 'err');
-        return;
-      }
-    }
-    const m = { client_id: uuid(), tipo, hora_dispositivo: Date.now(), lat, lon, precision: accuracy, dni: sesion.dni };
-    cola.push(m); LS.set('cola', cola);
-    historial.unshift({ ...m, estado: 'pendiente' }); historial = historial.slice(0, 40); LS.set('historial', historial);
-    pintar(); pintarVentana();
-    const hReal = new Date(m.hora_dispositivo).toLocaleTimeString('es-PE', { hour12: false, hour: '2-digit', minute: '2-digit' });
-    if (tipo === 'ingreso' && vent && vent.e === 'abierta') msg(`Ingreso registrado como ${vent.ent} (marcaste a las ${hReal})`, 'ok');
-    else if (tipo === 'ingreso' && vent && vent.e === 'cerrada') msg(`Ingreso registrado a las ${hReal}. Fuera de la ventana: cuenta como tardanza.`, 'err');
-    else if (tipo === 'salida' && vent && vent.e === 'abierta') msg(`Salida registrada como ${vent.ent} (marcaste a las ${hReal})`, 'ok');
-    else if (tipo === 'salida' && vent && vent.e === 'antes') msg(`Salida registrada a las ${hReal} (antes de las ${vent.ent}: salida anticipada).`, 'err');
-    else msg(`${tipo === 'ingreso' ? 'Ingreso guardado' : 'Salida guardada'}: ${hReal}`, 'ok');
-    await enviar(true);
-  } finally {
-    setTimeout(() => { ocupado = false; $('bIng').disabled = $('bSal').disabled = false; }, 3000);
-  }
-}
-
-// ---------- envío al servidor (cola offline)
-async function enviar(trasMarcar = false) {
-  if (enviando || !sesion) return;
-  enviando = true;
-  try {
-    const mias = cola.filter(m => m.dni === sesion.dni);
-    if (!mias.length) { await refrescar(); return; }
-    const marcas = mias.map(({ dni, ...x }) => x);
-    const j = await puente(sesionDatos({ accion: 'marcas', enviado_en: Date.now(), marcas }));
-    if (!j.ok && j.error === 'sesion') { sesionInvalida(j.mensaje); return; }
-    if (!j.ok) throw new Error('puente');
-    const ok = new Set(j.aceptadas);
-    cola = cola.filter(m => !ok.has(m.client_id)); LS.set('cola', cola);
-    historial.forEach(h => { if (ok.has(h.client_id)) h.estado = 'enviada'; }); LS.set('historial', historial);
-    servidor(true);
-    if (ok.size && trasMarcar) $('msg').textContent += ' · ✓ Registrada en el sistema';
-    else if (ok.size) msg(`✓ ${ok.size} marcación(es) guardadas antes ya se registraron en el sistema`, 'ok');
-  } catch {
-    servidor(false);
-    if (trasMarcar) $('msg').textContent += ' · Sin señal: quedó guardada en tu celular y se enviará sola.';
-  }
-  finally { enviando = false; if (sesion) pintar(); }
-}
-async function refrescar() {
-  try {
-    const j = await puente(sesionDatos({ accion: 'yo' }));
-    if (!j.ok && j.error === 'sesion') { sesionInvalida(j.mensaje); return; }
-    if (!j.ok) throw 0;
-    sesion.config = j.config; sesion.nombre = j.nombre; LS.set('sesion', sesion);
-    servidor(true); mostrar();
-  } catch { servidor(false); }
 }
 function sesionInvalida(d) {
   sesion = null; LS.del('sesion'); mostrar();
   $('msgLogin').textContent = (d || 'Tu sesión terminó') + '. Vuelve a ingresar.';
 }
+function conexion(ok) {
+  const c = $('chipCon');
+  c.textContent = ok ? 'Conexión: en línea' : 'Sin señal: lo que registres queda guardado y se envía solo';
+  c.className = 'chip ' + (ok ? 'on' : 'off');
+}
 
-// ---------- arranque
+// ---------------------------------------------------------------- GPS
+function distancia(lat1, lon1, lat2, lon2) {
+  const R = 6371000, r = x => x * Math.PI / 180;
+  const a = Math.sin(r(lat2 - lat1) / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(r(lon2 - lon1) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+function ubicacion(espera, fresca) {
+  return new Promise((ok, err) => {
+    if (!navigator.geolocation) return err({ code: 99 });
+    navigator.geolocation.getCurrentPosition(ok, err, { enableHighAccuracy: true, timeout: espera, maximumAge: fresca ? 0 : 60000 });
+  });
+}
+
+// ---------------------------------------------------------------- registrar
+let ocupado = false;
+async function registrar(tipo) {
+  if (ocupado) return;
+  const hoy = hoyISO(), hm = horaHM(ahora()), cfg = estado?.config || {};
+  const r = registrosHoy();
+  const campo = tipo === 'ingreso' ? $('hIng') : $('hSal');
+  const escrita = campo.value;
+  if (!escrita) return msg('Escribe la hora.', 'err');
+  if (aMin(escrita) > aMin(hm)) return msg(`No puedes registrar ${escrita} todavía: son las ${hm}.`, 'err');
+  let serv = null;
+  if (tipo === 'ingreso') {
+    serv = (estado?.servicios || []).find(s => s.id === $('serv').value);
+    if (!serv) return msg('Elige el servicio donde trabajas hoy.', 'err');
+  } else {
+    if (!r.ingreso) return msg('Primero registra tu ingreso.', 'err');
+    if (hm < (cfg.hora_salida || '17:00')) return msg(`La salida se registra desde las ${cfg.hora_salida}.`, 'err');
+    if (aMin(escrita) <= aMin(r.ingreso.hora)) return msg(`La salida debe ser después de tu ingreso (${r.ingreso.hora}).`, 'err');
+  }
+  const queda = oficial(tipo, escrita);
+  const txt = `¿Registrar tu ${tipo.toUpperCase()} de hoy a las ${queda}${serv ? ' en ' + serv.nombre : ''}?\n\nUna vez enviado NO podrás cambiarlo.`;
+  if (!confirm(txt)) return;
+
+  ocupado = true; $('bIng').disabled = $('bSal').disabled = true;
+  try {
+    // Ubicación: obligatoria solo si el supervisor activó el GPS para este trabajador
+    let pos = null;
+    const servGps = serv || (estado?.servicios || []).find(s => s.id === r.ingreso?.servicio_id);
+    if (estado?.gps_obligatorio) {
+      msg('Obteniendo tu ubicación GPS…', 'info');
+      try { pos = await ubicacion(25000, true); }
+      catch { return msg('Tu supervisor activó el GPS: debes permitir la ubicación y tener el GPS encendido.', 'err'); }
+      if (servGps && servGps.lat != null) {
+        const d = distancia(pos.coords.latitude, pos.coords.longitude, servGps.lat, servGps.lon);
+        if (d > servGps.radio_m + Math.min(pos.coords.accuracy, 50)) {
+          return msg(`Estás a ${Math.round(d)} m de ${servGps.nombre}. Debes estar en el lugar para registrar.`, 'err');
+        }
+      }
+    } else {
+      msg('Guardando…', 'info');
+      try { pos = await ubicacion(8000); } catch { pos = null; } // si no hay GPS, igual se registra
+    }
+    const m = { client_id: uuid(), dni: sesion.dni, tipo, fecha: hoy, hora_escrita: escrita, creado_en: Date.now(),
+                servicio_id: serv?.id || '', servicio: serv?.nombre || '' };
+    if (pos) Object.assign(m, { lat: pos.coords.latitude, lon: pos.coords.longitude, precision: pos.coords.accuracy });
+    cola.push(m); LS.set('cola', cola);
+    campo.value = ''; ultimoPintado = ''; pintarHoy();
+    msg(`${tipo === 'ingreso' ? 'Ingreso guardado' : 'Salida guardada'}: ${escrita}` + (queda !== escrita ? ` (en el tareo cuenta como ${queda})` : ''), 'ok');
+    await enviar(true);
+  } finally {
+    ocupado = false; $('bIng').disabled = !(estado?.servicios || []).length; $('bSal').disabled = false;
+  }
+}
+
+// ---------------------------------------------------------------- envío (cola sin señal)
+async function enviar(trasRegistrar = false) {
+  if (enviando || !sesion) return;
+  enviando = true;
+  try {
+    const mias = cola.filter(m => m.dni === sesion.dni);
+    const j = mias.length
+      ? await puente(conSesion({ accion: 'marcas', enviado_en: Date.now(), marcas: mias.map(({ dni, servicio, ...x }) => x) }))
+      : await puente(conSesion({ accion: 'yo' }));
+    if (!j.ok && j.error === 'sesion') return sesionInvalida(j.mensaje);
+    if (!j.ok) throw new Error('puente');
+    if (j.nombre) { sesion.nombre = j.nombre; LS.set('sesion', sesion); }
+    guardarEstado(j);
+    const listos = new Set([...(j.aceptadas || []), ...(j.rechazadas || []).map(x => x.client_id)]);
+    cola = cola.filter(m => !listos.has(m.client_id)); LS.set('cola', cola);
+    conexion(true);
+    if ((j.rechazadas || []).length) msg('❌ No se registró: ' + j.rechazadas.map(x => x.mensaje).join(' / '), 'err');
+    else if (trasRegistrar && (j.aceptadas || []).length) $('msg').textContent += ' · ✓ Registrado en el sistema';
+    else if (mias.length && (j.aceptadas || []).length) msg('✓ Tus registros guardados sin señal ya se enviaron al sistema.', 'ok');
+  } catch {
+    conexion(false);
+    if (trasRegistrar) $('msg').textContent += ' · Sin señal: quedó guardado en tu celular y se enviará solo.';
+  } finally {
+    enviando = false; ultimoPintado = ''; if (sesion) mostrar();
+  }
+}
+
+// ---------------------------------------------------------------- mi tareo
+function quincena() {
+  const [y, m, d] = hoyISO().split('-').map(Number);
+  const ult = new Date(y, m, 0).getDate();
+  const ini = d <= 15 ? 1 : 16, fin = d <= 15 ? 15 : ult;
+  const mes = new Date(y, m - 1, 1).toLocaleDateString('es-PE', { month: 'long' });
+  return { txt: `del ${ini} al ${fin} de ${mes}`, desde: `${y}-${String(m).padStart(2, '0')}-${String(ini).padStart(2, '0')}` };
+}
+async function cargarTareo() {
+  if (!sesion) return;
+  try {
+    const j = await puente(conSesion({ accion: 'mi_tareo' }));
+    if (!j.ok && j.error === 'sesion') return sesionInvalida(j.mensaje);
+    if (j.ok) { tareo = { filas: j.filas, actualizado: j.actualizado }; LS.set('tareo', tareo); conexion(true); }
+  } catch { conexion(false); }
+  pintarTareo();
+}
+function pintarTareo() {
+  const q = quincena();
+  $('quincena').textContent = q.txt;
+  const filas = (tareo?.filas || []).filter(f => f.fecha >= q.desde).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  $('tActualizado').textContent = tareo?.actualizado
+    ? `Calculado por tu supervisor el ${tareo.actualizado.slice(8, 10)}/${tareo.actualizado.slice(5, 7)} a las ${tareo.actualizado.slice(11, 16)}. Lo de hoy aparece cuando tu supervisor sincronice.`
+    : 'Tu supervisor aún no ha publicado el tareo.';
+  const sum = k => filas.reduce((a, f) => a + (parseFloat(f[k]) || 0), 0);
+  $('totales').innerHTML = `<div><b>${filas.filter(f => f.estado === 'Completo').length}</b><span>Días completos</span></div>
+    <div><b>${sum('horas').toFixed(1)}</b><span>Horas</span></div>
+    <div><b>${(sum('extras_25') + sum('extras_35')).toFixed(1)}</b><span>Horas extra</span></div>`;
+  const dia = f => new Date(f + 'T12:00:00').toLocaleDateString('es-PE', { weekday: 'short', day: '2-digit', month: '2-digit' });
+  $('tabla').innerHTML = !filas.length ? '<tr><td>Sin registros en esta quincena.</td></tr>' :
+    '<tr><th>Día</th><th>Ingreso</th><th>Salida</th><th class="num">Horas</th><th>Estado</th></tr>' +
+    filas.map(f => `<tr><td>${dia(f.fecha)}<br><span class="nota" style="margin:0">${esc(f.servicio)}</span></td>
+      <td>${esc(f.ingreso) || '—'}</td><td>${esc(f.salida) || '—'}</td>
+      <td class="num">${f.horas && +f.horas ? (+f.horas).toFixed(1) : ''}${+f.extras_25 + +f.extras_35 ? `<br><span class="nota">+${(+f.extras_25 + +f.extras_35).toFixed(1)} extra</span>` : ''}</td>
+      <td><span class="est ${esc(f.estado)}">${esc(f.estado)}</span>${+f.tardanza_min ? `<br><span class="nota">tarde ${f.tardanza_min} min</span>` : ''}${f.observacion ? `<br><span class="nota">${esc(f.observacion)}</span>` : ''}</td></tr>`).join('');
+}
+
+// ---------------------------------------------------------------- arranque
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 window.addEventListener('online', () => enviar());
 document.addEventListener('visibilitychange', () => { if (!document.hidden) enviar(); });
 setInterval(() => enviar(), 60000);
+setInterval(() => { if (sesion && vista === 'hoy') pintarHoy(); }, 15000);
 mostrar();
 if (sesion) enviar();
 </script>

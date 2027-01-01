@@ -1,5 +1,5 @@
 // Service worker: guarda la app en el celular para que abra aunque no haya señal.
-const VERSION = 'tareo-v2.0';
+const VERSION = 'tareo-v3.0';
 const ARCHIVOS = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png']
   .map(a => new URL(a, self.registration.scope).href);
 
